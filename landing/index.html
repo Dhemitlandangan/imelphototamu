@@ -6,9 +6,24 @@
 <title>Ulang Tahun - Foto Booth</title>
 <style>
 * { box-sizing: border-box; }
-body { font-family: system-ui, -apple-system, sans-serif; background: #f7f7f7; color: #111; padding: 40px 20px; max-width: 700px; margin: 0 auto; line-height: 1.5; }
+body { font-family: system-ui, -apple-system, sans-serif; color: #111; padding: 40px 20px; max-width: 700px; margin: 0 auto; line-height: 1.5; transition: background .4s; }
+body.theme-default { background: #f7f7f7; }
+body.theme-pink { background: linear-gradient(135deg, #ffeef8 0%, #fce7f3 100%); }
+body.theme-gold { background: linear-gradient(135deg, #fff7e6 0%, #ffe0b2 100%); }
+body.theme-purple { background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); }
+body.theme-dark { background: #1a1a1a; color: #fff; }
+body.theme-dark .card { background: #2a2a2a; border-color: #444; color: #fff; }
+body.theme-dark .sub, body.theme-dark p { color: #aaa; }
+body.theme-dark h3 { color: #fff; }
+
+.theme-picker { text-align: center; margin-bottom: 24px; }
+.theme-picker label { font-size: 13px; color: #666; margin-right: 10px; }
+.theme-btn { width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; margin: 0 6px; display: inline-block; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.theme-btn.active { border-color: #000; transform: scale(1.15); }
+
 h1 { text-align: center; font-size: 32px; margin-bottom: 8px; }
 .sub { text-align: center; color: #666; margin-bottom: 36px; }
+body.theme-dark .sub { color: #aaa; }
 .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; }
 .card { border: 1px solid #ddd; border-radius: 14px; padding: 16px; text-align: center; background: #fff; }
 .qr { width: 170px; height: 170px; margin: 0 auto 10px; background: #fff; border: 6px solid #fff; border-radius: 10px; box-shadow: 0 0 0 1px #ccc; }
@@ -22,6 +37,14 @@ p { color: #666; font-size: 14px; margin: 0 0 10px; }
 <body>
 <h1>🎉 Imel Sweet 17th</h1>
 <p class="sub">Scan QR di meja kamu untuk mengambil foto candid. Foto akan muncul di layar depan panggung secara real-time dan disimpan ke Google Drive.</p>
+<div class="theme-picker">
+  <label>Tema: </label>
+  <button class="theme-btn" data-theme="default" style="background:#f7f7f7;"></button>
+  <button class="theme-btn" data-theme="pink" style="background:#ffeef8;"></button>
+  <button class="theme-btn" data-theme="gold" style="background:#fff7e6;"></button>
+  <button class="theme-btn" data-theme="purple" style="background:#f3e8ff;"></button>
+  <button class="theme-btn" data-theme="dark" style="background:#1a1a1a;"></button>
+</div>
 <div class="qr-grid" id="qrs"></div>
 <p class="note">Tidak perlu install aplikasi. Buka lewat kamera atau browser ponsel.</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -42,6 +65,22 @@ const TABLES = [
   { id: '8', name: 'Meja 8' },
 ];
 // ==========================
+
+// ==== TEMA BACKGROUND ====
+const THEMES = ['default', 'pink', 'gold', 'purple', 'dark'];
+const saved = localStorage.getItem('boothTheme') || 'default';
+document.body.classList.add('theme-' + saved);
+
+document.querySelectorAll('.theme-btn').forEach((btn) => {
+  if (btn.dataset.theme === saved) btn.classList.add('active');
+  btn.onclick = () => {
+    THEMES.forEach((t) => document.body.classList.remove('theme-' + t));
+    document.body.classList.add('theme-' + btn.dataset.theme);
+    localStorage.setItem('boothTheme', btn.dataset.theme);
+    document.querySelectorAll('.theme-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+  };
+});
 
 const container = document.getElementById('qrs');
 TABLES.forEach((t) => {
