@@ -27,20 +27,36 @@ p { color: #666; font-size: 14px; margin: 0 0 10px; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const BASE = window.location.origin;
-const tables = [1, 2, 3, 4, 5, 6, 7, 8];
+
+// ==== KONFIGURASI MEJA ====
+// Ubah nama di sini (contoh: "Meja 1", "VIP 1", "A1", "Meja Keluarga").
+// 'id' digunakan di URL booth?table=... dan disimpan ke Google Drive.
+const TABLES = [
+  { id: '1', name: 'Meja 1' },
+  { id: '2', name: 'Meja 2' },
+  { id: '3', name: 'Meja 3' },
+  { id: '4', name: 'Meja 4' },
+  { id: '5', name: 'Meja 5' },
+  { id: '6', name: 'Meja 6' },
+  { id: '7', name: 'Meja 7' },
+  { id: '8', name: 'Meja 8' },
+];
+// ==========================
+
 const container = document.getElementById('qrs');
-tables.forEach((t) => {
+TABLES.forEach((t) => {
+  const safeId = t.id.replace(/[^a-z0-9_-]/gi, '_');
   const card = document.createElement('div');
   card.className = 'card';
   card.innerHTML = `
-    <h3>Meja ${t}</h3>
-    <div id="qr${t}" class="qr"></div>
+    <h3>${t.name}</h3>
+    <div id="qr${safeId}" class="qr"></div>
     <p>Scan untuk ambil foto</p>
-    <a class="btn" href="/booth?table=${t}" target="_blank">Ambil Foto</a>
+    <a class="btn" href="/booth?table=${t.id}" target="_blank">Ambil Foto</a>
   `;
   container.appendChild(card);
-  new QRCode(document.getElementById('qr' + t), {
-    text: BASE + '/booth?table=' + t,
+  new QRCode(document.getElementById('qr' + safeId), {
+    text: BASE + '/booth?table=' + t.id,
     width: 200,
     height: 200,
     colorDark: '#000000',

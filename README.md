@@ -33,13 +33,14 @@ Mirip konsep Kululu, tapi sebagai repository GitHub yang bisa kamu commit untuk 
    - `led/index.html`: ganti `https://YOUR_SERVER_URL`
    - Deploy backend (Render, Railway, Fly, VPS, dll.)
 
-4. **QR kode meja**
-   ```bash
-   cd ..
-   npm install qrcode dotenv   # di root jika diperlukan
-   BASE_URL=https://namamu.github.io/birthday-photobooth node scripts/generate-qr.js
-   ```
-   Atau biarkan landing generate QR client-lewat library qrcodejs (sudah ada di `landing/index.html`). Cetak `qr/*.png` dan tempel di meja.
+4. **QR kode meja (nama bisa diubah)**
+   - Edit daftar meja di `landing/index.html` (konstanta `TABLES`) dan `scripts/generate-qr.js` (konstanta `TABLES`). Ganti nama sesuai keinginan (contoh: "Meja 1", "VIP 1", "A1", "Meja Keluarga").
+   - Generate file cetak:
+     ```bash
+     BASE_URL=https://namamu.github.io/birthday-photobooth node scripts/generate-qr.js
+     ```
+   - Buka `qr/cetak.html`, lalu cetak (Ctrl+P). Setiap kartu berisi QR + nama meja, siap dipotong dan ditempel.
+   - Landing page juga generate QR di browser lewat qrcodejs (sudah ada di `landing/index.html`).
 
 5. **Landing page di GitHub Pages**
    - Commit folder `landing/` (dan seluruh repo) ke GitHub.
