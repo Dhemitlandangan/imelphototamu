@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layar Depan Panggung - Foto Booth</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; color: #fff; font-family: system-ui, -apple-system, sans-serif; overflow: hidden; }
+header { position: absolute; top: 24px; left: 48px; z-index: 2; pointer-events: none; }
+h1 { font-size: 44px; letter-spacing: 6px; text-transform: uppercase; margin-bottom: 6px; }
+.sub { opacity: .7; font-size: 16px; letter-spacing: 2px; }
+#gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 60px 80px 40px;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+.photo { aspect-ratio: 4/5; background: #111; border-radius: 14px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; animation: pop .45s ease; border: 3px solid transparent; }
+.photo.new { border-color: #0f0; box-shadow: 0 0 30px rgba(0, 255, 0, .35); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.caption { position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(0, 0, 0, .65); padding: 6px 10px; border-radius: 8px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.empty { grid-column: 1 / -1; text-align: center; padding: 120px 0; color: #555; font-size: 20px; letter-spacing: 2px; }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>MEJA ULANG TAHUN</h1>
+  <div class="sub">Foto candid tamu muncul di sini secara real-time</div>
+</header>
+<div id="gallery"><div class="empty">Belum ada foto. Tunggu tamu mengambil foto...</div></div>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+// Ganti URL ini dengan alamat server backend kamu
+const API = 'https://YOUR_SERVER_URL';
+const socket = io(API);
+const gallery = document.getElementById('gallery');
+const empty = gallery.querySelector('.empty');
+
+socket.on('connect', () => console.log('LED client terhubung'));
+socket.on('disconnect', () => console.log('LED client terputus'));
+socket.on('photo', (photo) => {
+  if (empty) { empty.remove(); }
+  const el = document.createElement('div');
+  el.className = 'photo new';
+  const waktu = new Date(photo.createdAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  el.innerHTML = `<img src="${photo.url}" alt="foto meja ${photo.table}">
+    <div class="caption">Meja ${photo.table} • ${waktu}</div>`;
+  gallery.prepend(el);
+  setTimeout(() => el.classList.remove('new'), 1500);
+});
+</script>
+</body>
+</html>

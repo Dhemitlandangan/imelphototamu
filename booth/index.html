@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foto Candid Meja <span id="table"></span></title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #000; color: #fff; margin: 0; padding: 0; }
+.wrap { max-width: 500px; margin: 0 auto; padding: 20px 16px 60px; }
+header { text-align: center; margin-bottom: 16px; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+#tableBadge { font-size: 14px; color: #aaa; }
+.camera { position: relative; width: 100%; aspect-ratio: 3/4; background: #111; border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
+video, canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+canvas { position: absolute; top: 0; left: 0; }
+.controls { display: flex; gap: 10px; margin-bottom: 14px; }
+button { flex: 1; padding: 14px; border-radius: 12px; border: 0; font-size: 16px; font-weight: 600; cursor: pointer; }
+#snap { background: #0f0; color: #000; }
+#snap:disabled { opacity: .5; cursor: not-allowed; }
+#retake { background: #333; color: #fff; }
+#upload { background: #0066ff; color: #fff; width: 100%; margin-top: 8px; }
+#upload:disabled { opacity: .6; cursor: not-allowed; }
+.preview { border: 2px solid #0f0; border-radius: 12px; overflow: hidden; background: #111; }
+.preview img { width: 100%; display: block; }
+.hint { color: #888; font-size: 13px; text-align: center; margin-top: 8px; }
+#status { font-size: 14px; text-align: center; color: #0f0; margin-top: 10px; min-height: 20px; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📸 Foto Candid</h1>
+    <p id="tableBadge">Meja: <span id="tableNo">-</span></p>
+  </header>
+  <div class="camera">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas" class="hidden"></canvas>
+  </div>
+  <div class="controls">
+    <button id="snap">Ambil Foto</button>
+    <button id="retake" class="hidden">Ulangi</button>
+  </div>
+  <div class="preview hidden" id="preview">
+    <img id="photoImg">
+    <p class="hint">Foto akan tersimpan di Google Drive dan tampil di layar depan panggung.</p>
+  </div>
+  <button id="upload" class="hidden">Upload ke Google Drive</button>
+  <div id="status"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

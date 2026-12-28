@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulang Tahun - Foto Booth</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #f7f7f7; color: #111; padding: 40px 20px; max-width: 700px; margin: 0 auto; line-height: 1.5; }
+h1 { text-align: center; font-size: 32px; margin-bottom: 8px; }
+.sub { text-align: center; color: #666; margin-bottom: 36px; }
+.qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; }
+.card { border: 1px solid #ddd; border-radius: 14px; padding: 16px; text-align: center; background: #fff; }
+.qr { width: 170px; height: 170px; margin: 0 auto 10px; background: #fff; border: 6px solid #fff; border-radius: 10px; box-shadow: 0 0 0 1px #ccc; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+p { color: #666; font-size: 14px; margin: 0 0 10px; }
+.btn { display: inline-block; background: #111; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; }
+.btn:hover { opacity: .9; }
+.note { margin-top: 36px; text-align: center; color: #888; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>🎉 Ulang Tahun</h1>
+<p class="sub">Scan QR di meja kamu untuk mengambil foto candid. Foto akan muncul di layar depan panggung secara real-time dan disimpan ke Google Drive.</p>
+<div class="qr-grid" id="qrs"></div>
+<p class="note">Tidak perlu install aplikasi. Buka lewat kamera atau browser ponsel.</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const BASE = window.location.origin;
+const tables = [1, 2, 3, 4, 5, 6, 7, 8];
+const container = document.getElementById('qrs');
+tables.forEach((t) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <h3>Meja ${t}</h3>
+    <div id="qr${t}" class="qr"></div>
+    <p>Scan untuk ambil foto</p>
+    <a class="btn" href="/booth?table=${t}" target="_blank">Ambil Foto</a>
+  `;
+  container.appendChild(card);
+  new QRCode(document.getElementById('qr' + t), {
+    text: BASE + '/booth?table=' + t,
+    width: 200,
+    height: 200,
+    colorDark: '#000000',
+    colorLight: '#ffffff',
+  });
+});
+</script>
+</body>
+</html>
