@@ -1,5 +1,5 @@
 // Ganti URL ini dengan alamat server backend kamu (contoh: https://booth-server.onrender.com)
-const API = 'https://YOUR_SERVER_URL/upload';
+const API = 'https://birthday-photobooth.fly.dev/upload';
 
 const params = new URLSearchParams(location.search);
 const table = params.get('table') || '-';
