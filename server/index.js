@@ -19,6 +19,7 @@ app.use(express.json());
 
 fs.mkdirSync('uploads', { recursive: true });
 
+// Ambil kredensial Google Drive dari env (aman terhadap JSON rusak)
 let credentials = {};
 try {
   credentials = JSON.parse(process.env.GDRIVE_SERVICE_ACCOUNT || '{}');
@@ -28,16 +29,6 @@ try {
 
 const auth = new google.auth.GoogleAuth({
   credentials,
-  scopes: ['https://www.googleapis.com/auth/drive.file'],
-});
-} catch (e) {
-  console.error('Invalid GDRIVE_SERVICE_ACCOUNT JSON:', e.message);
-}
-const auth = new google.auth.GoogleAuth({
-  credentials,
-  scopes: ['https://www.googleapis.com/auth/drive.file'],
-});
-  credentials: JSON.parse(process.env.GDRIVE_SERVICE_ACCOUNT || '{}'),
   scopes: ['https://www.googleapis.com/auth/drive.file'],
 });
 const drive = google.drive({ version: 'v3', auth });
