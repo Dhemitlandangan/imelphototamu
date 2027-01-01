@@ -73,4 +73,4 @@ app.post('/upload', upload.single('photo'), async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-http.listen(PORT, () => console.log(`Server berjalan di port ${PORT}`));
+http.listen(PORT, '0.0.0.0' () => console.log(`Server berjalan di port ${PORT}`));
